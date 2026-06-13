@@ -69,6 +69,13 @@
         <span>🏆 目前累計分數:</span>
         <span id="global-score" class="text-xl md:text-2xl">0</span>
       </div>
+      
+      <!-- 音樂與全螢幕按鈕區 -->
+      <div class="flex items-center gap-2 ml-2 md:ml-4">
+        <button id="btn-bgm" onclick="toggleBgm()" class="bg-[#2b221a] hover:bg-[#4a3b2d] text-white p-2 md:p-3 rounded-full retro-shadow-sm text-xs md:text-sm transition-transform active:scale-95" title="切換背景音樂">🔇</button>
+        <button id="btn-fullscreen" onclick="toggleFullscreen()" class="bg-[#2b221a] hover:bg-[#4a3b2d] text-white p-2 md:p-3 rounded-full retro-shadow-sm text-xs md:text-sm transition-transform active:scale-95" title="全螢幕">🔲</button>
+      </div>
+
     </div>
   </header>
 
@@ -207,6 +214,12 @@
         <p id="modal-dish-story" class="text-base md:text-xl text-[#2b221a] leading-relaxed">
           這是道地美食的故事，介紹古早味做法和文化背景。
         </p>
+
+        <!-- 專屬影片區 (預設隱藏) -->
+        <div id="modal-dish-video-container" class="hidden w-full mt-2 rounded-lg border-2 border-[#2b221a] overflow-hidden retro-shadow-sm aspect-[9/16] sm:aspect-video bg-black flex items-center justify-center">
+          <iframe id="modal-video-iframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+
       </div>
 
       <!-- Next Level Button -->
@@ -222,9 +235,12 @@
     🏮 灶腳香氣傳千里，經典美味永流傳 🏮
   </footer>
 
+  <!-- 隱藏的 YouTube 背景音樂播放器 -->
+  <div id="bgm-player" class="hidden"></div>
+
   <!-- 隱藏的圖片資產庫 (直接抓取最寫實的照片/圖片，並改用數字 ID 避免中文抓取錯誤) -->
   <div id="image-assets" style="display: none;">
-    <div id="img-1"></div>
+    <div id="img-1"><img src="https://s3-ap-northeast-1.amazonaws.com/joyinkitchen20190920/acd4bafe-5e8a-44ea-ad17-b85804e2006a.jpg" alt="滷肉飯" class="w-full h-full object-cover"></div>
     <div id="img-2"></div>
     <div id="img-3"></div>
     <div id="img-4"></div>
@@ -336,6 +352,7 @@
   </script>
 
   <!-- Game Logic -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     // Expanded Quiz Data: 31 questions with 6 progressive hints each
     const questionsDatabase = [
@@ -352,7 +369,8 @@
           "6. 它的名字在台灣南北部有著不同的叫法（南部常稱它為「肉燥飯」）。"
         ],
         story: "「滷肉飯」是台灣小吃的無冕之王。台灣南北部作法略有不同，北部多為切丁的帶皮五花肉，滷得膠質四溢；南部則偏好肉燥，且口味帶有些微甘甜。一碗香噴噴的白飯淋上發亮的滷肉汁，就是台灣人心中最深刻的家鄉味！",
-        emoji: "🍚"
+        emoji: "🍚",
+        video: "https://www.youtube.com/embed/fMFIsd5zZ7Y"
       },
       {
         id: 2,
@@ -831,6 +849,62 @@
     const modalTitle = document.getElementById('modal-title');
     const modalDishName = document.getElementById('modal-dish-name');
     const modalDishStory = document.getElementById('modal-dish-story');
+    const modalVideoContainer = document.getElementById('modal-dish-video-container');
+    const modalVideoIframe = document.getElementById('modal-video-iframe');
+
+    // YouTube BGM Player Setup
+    let bgmPlayer;
+    let isBgmPlaying = false;
+
+    function onYouTubeIframeAPIReady() {
+      bgmPlayer = new YT.Player('bgm-player', {
+        height: '0',
+        width: '0',
+        videoId: 'fL5vZe6cHoc', // 背景音樂 YouTube ID
+        playerVars: {
+          'autoplay': 0,
+          'controls': 0,
+          'loop': 1,
+          'playlist': 'fL5vZe6cHoc' // Loop 需要設定 playlist
+        }
+      });
+    }
+
+    function toggleBgm() {
+      if (!bgmPlayer || !bgmPlayer.getPlayerState) return;
+      const state = bgmPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) {
+        bgmPlayer.pauseVideo();
+        isBgmPlaying = false;
+        document.getElementById('btn-bgm').innerText = '🔇';
+      } else {
+        bgmPlayer.playVideo();
+        isBgmPlaying = true;
+        document.getElementById('btn-bgm').innerText = '🔊';
+      }
+    }
+
+    function startBgmIfReady() {
+      if (bgmPlayer && bgmPlayer.playVideo && !isBgmPlaying) {
+        bgmPlayer.playVideo();
+        isBgmPlaying = true;
+        document.getElementById('btn-bgm').innerText = '🔊';
+      }
+    }
+
+    // Fullscreen Setup
+    function toggleFullscreen() {
+      const elem = document.documentElement;
+      if (!document.fullscreenElement) {
+        elem.requestFullscreen().catch(err => {
+          console.log(`無法開啟全螢幕: ${err.message}`);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
 
     // Initialize Score Display
     updateGlobalScoreDisplay();
@@ -850,6 +924,7 @@
 
     function startGame() {
       playSound('click');
+      startBgmIfReady(); // 開始挑戰時自動嘗試播放音樂
       currentQuestionIndex = 0;
       globalScore = 0;
       updateGlobalScoreDisplay();
@@ -993,11 +1068,21 @@
       modalDishName.innerText = `${q.emoji} ${q.correctAnswer}`;
       modalDishStory.innerText = q.story;
 
+      // 顯示專屬影片 (如果有設定的話)
+      if (q.video) {
+        modalVideoIframe.src = q.video;
+        modalVideoContainer.classList.remove('hidden');
+      } else {
+        modalVideoIframe.src = "";
+        modalVideoContainer.classList.add('hidden');
+      }
+
       modalFeedback.classList.remove('hidden');
     }
 
     function closeFeedbackAndNext() {
       playSound('click');
+      modalVideoIframe.src = ""; // 關閉時停止影片播放
       modalFeedback.classList.add('hidden');
 
       // Move to Next Question
