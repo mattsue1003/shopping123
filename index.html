@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台灣古早味料理問答挑戰器 🇹🇼</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC for premium Taiwanese feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #fcf8f2;
+      background-image: radial-gradient(#e6dfd5 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Retro shadow styling */
+    .retro-border {
+      border: 4px solid #2b221a;
+    }
+    .retro-shadow {
+      box-shadow: 6px 6px 0px 0px #2b221a;
+    }
+    .retro-shadow-sm {
+      box-shadow: 4px 4px 0px 0px #2b221a;
+    }
+    .retro-shadow-active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px 0px #2b221a;
+    }
+    .retro-shadow-none {
+      transform: translate(6px, 6px);
+      box-shadow: 0px 0px 0px 0px #2b221a;
+    }
+    /* Pulse glow for major interactive button */
+    @keyframes retro-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .pulse-btn {
+      animation: retro-pulse 2s infinite ease-in-out;
+    }
+    .pattern-bg {
+      background-image: radial-gradient(#db4a39 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      background-color: #fffaf2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-[#2b221a] antialiased pb-6">
+
+  <!-- Header -->
+  <header class="w-full bg-[#db4a39] border-b-4 border-[#2b221a] sticky top-0 z-40">
+    <!-- 專屬頂部標示 -->
+    <div class="w-full bg-[#2b221a] text-[#fcd34d] text-center py-1.5 text-sm md:text-base font-bold tracking-widest">
+      (四海頤家日照中心-馮德威)
+    </div>
+    <div class="p-4 md:p-6 max-w-4xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl md:text-4xl">🏮</span>
+        <h1 class="text-2xl md:text-4xl font-black text-white tracking-wider drop-shadow-[2px_2px_0px_rgba(43,34,26,1)]">
+          台灣古早味美食問答
+        </h1>
+      </div>
+      <div class="bg-[#fcd34d] text-[#2b221a] font-black py-1.5 px-4 rounded-full border-2 border-[#2b221a] text-sm md:text-lg retro-shadow-sm flex items-center gap-2">
+        <span>🏆 目前累計分數:</span>
+        <span id="global-score" class="text-xl md:text-2xl">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Game Container -->
+  <main class="flex-grow flex items-center justify-center p-4 md:p-8">
+    <div class="w-full max-w-4xl">
+      
+      <!-- 1. INTRO / START SCREEN -->
+      <div id="screen-intro" class="bg-[#f5eae1] retro-border retro-shadow rounded-2xl p-6 md:p-12 text-center flex flex-col items-center gap-6 md:gap-8">
+        <div class="text-6xl md:text-8xl">🍲</div>
+        <div>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-[#8a3324] leading-tight">巷仔內老饕隨機大考驗！</h2>
+          <p class="text-xl md:text-2xl text-[#5c4a3c] font-medium leading-relaxed max-w-2xl mx-auto">
+            你自認是台灣小吃達人嗎？我們準備了 <span class="text-[#db4a39] font-bold">31 道最具代表性的古早味料理</span>。每次挑戰將隨機抽出 <span class="text-[#db4a39] font-bold">10 題</span>。每題皆有 <span class="text-[#db4a39] font-bold">6 個線索提示</span>，快來解鎖提示，挑戰你的老饕指數！
+          </p>
+        </div>
+
+        <div class="bg-white/80 w-full max-w-lg p-5 rounded-xl border-2 border-[#2b221a] text-left text-lg md:text-xl space-y-2">
+          <p class="font-bold text-[#8a3324] border-b border-[#2b221a] pb-2 text-center text-xl">💡 遊戲規則說明</p>
+          <p>• 每回合隨機抽選 10 道美味關卡，每次玩都有新體驗！</p>
+          <p>• 每題答對可獲得 <strong class="text-lg text-[#5fa052]">100 分</strong>。</p>
+          <p>• 點選下方按鈕即可看下一個提示，<strong class="text-[#5fa052]">完全不扣分</strong>，請放心閱讀！</p>
+          <p>• 點選最下方的大按鈕進行回答，答錯可以繼續猜，直到答對為止！</p>
+        </div>
+
+        <button onclick="startGame()" class="pulse-btn w-full max-w-sm bg-[#5fa052] hover:bg-[#4d8641] text-white font-black text-2xl md:text-4xl py-4 px-8 rounded-xl border-4 border-[#2b221a] retro-shadow transition-all transform hover:-translate-y-1 active:translate-y-1 active:shadow-none cursor-pointer">
+          開始挑戰 🚀
+        </button>
+      </div>
+
+      <!-- 2. GAME / QUESTION SCREEN -->
+      <div id="screen-quiz" class="hidden flex flex-col gap-6">
+        
+        <!-- Progress and Score Bar -->
+        <div class="flex justify-between items-center bg-[#f5eae1] px-5 py-3 rounded-xl border-2 border-[#2b221a]">
+          <span class="text-xl md:text-2xl font-black text-[#8a3324]" id="quiz-progress">
+            第 1 / 10 題
+          </span>
+          <div class="flex items-center gap-2">
+            <span class="text-lg md:text-xl font-bold">本題得分值:</span>
+            <span class="bg-[#5fa052] text-white text-xl md:text-2xl font-black py-1 px-3 rounded-lg border-2 border-[#2b221a]" id="question-potential">
+              100
+            </span>
+          </div>
+        </div>
+
+        <!-- Hint Box Card -->
+        <div class="bg-[#f5eae1] retro-border retro-shadow rounded-2xl p-6 md:p-8 flex flex-col gap-6">
+          <div class="flex justify-between items-center border-b-4 border-[#2b221a] pb-4">
+            <h3 class="text-2xl md:text-3xl font-black flex items-center gap-2 text-[#8a3324]">
+              📜 料理提示板
+            </h3>
+            <span class="bg-[#2b221a] text-[#fcd34d] font-bold text-sm md:text-base py-1 px-3 rounded-full" id="hint-counter">
+              已解鎖 1/6 提示
+            </span>
+          </div>
+
+          <!-- Hints List (One-page structure, showing revealed hints with large fonts) -->
+          <div id="hints-container" class="space-y-4 min-h-[220px] md:min-h-[260px] flex flex-col justify-start">
+            <!-- Hints injected here by JS -->
+          </div>
+
+          <!-- Unlock Button -->
+          <div class="flex justify-center pt-2">
+            <button id="btn-next-hint" onclick="revealNextHint()" class="bg-[#db4a39] hover:bg-[#c23e2f] text-white font-black text-xl md:text-2xl py-3 px-8 rounded-xl border-2 border-[#2b221a] retro-shadow-sm transition-all transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none flex items-center gap-2">
+              <span>💡 看下一個提示</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Answers Section (Grid of Choices) -->
+        <div class="flex flex-col gap-4">
+          <h4 class="text-xl md:text-2xl font-black text-center text-[#5c4a3c] mb-1">
+            👇 請選擇這道料理的名字 👇
+          </h4>
+          <div id="choices-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Choices injected here by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 3. RESULT / SCOREBOARD SCREEN -->
+      <div id="screen-result" class="hidden bg-[#f5eae1] retro-border retro-shadow rounded-2xl p-6 md:p-12 text-center flex flex-col items-center gap-6 md:gap-8">
+        <div class="text-6xl md:text-8xl" id="result-medal">🎖️</div>
+        <div>
+          <h2 class="text-4xl md:text-6xl font-black text-[#8a3324] mb-2">挑戰完成！</h2>
+          <p class="text-xl md:text-2xl text-[#5c4a3c] font-bold">你的台灣古早味老饕段位</p>
+        </div>
+
+        <!-- Final Rank Card -->
+        <div class="bg-white w-full max-w-xl p-6 md:p-8 rounded-2xl border-4 border-[#2b221a] retro-shadow flex flex-col items-center gap-4">
+          <p id="result-rank-title" class="text-3xl md:text-5xl font-black text-[#db4a39] tracking-wider">
+            「特級古早味廚神」
+          </p>
+          <div class="h-1 w-full bg-[#2b221a]/20 my-2"></div>
+          <p class="text-2xl md:text-3xl font-bold text-[#5c4a3c] flex items-center gap-2 justify-center">
+            總得分: <span id="result-final-score" class="text-4xl md:text-5xl font-black text-[#5fa052]">1000</span> / 1000
+          </p>
+          <p id="result-rank-desc" class="text-lg md:text-xl text-[#6b5847] leading-relaxed px-2">
+            你對台灣古早味料理的熟悉度簡集神化！連阿嬤都不得不豎起大拇指！你可以輕鬆帶領觀光客橫掃台灣各大夜市與百年老店！
+          </p>
+        </div>
+
+        <button onclick="restartGame()" class="w-full max-w-xs bg-[#5fa052] hover:bg-[#4d8641] text-white font-black text-2xl py-3.5 px-6 rounded-xl border-4 border-[#2b221a] retro-shadow transition-all transform hover:-translate-y-1 active:translate-y-1 active:shadow-none">
+          再挑戰一次 (隨機出題) 🔄
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal for Feedback / Correct Answer Story -->
+  <div id="modal-feedback" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-[#fcf8f2] retro-border retro-shadow w-full max-w-2xl rounded-2xl p-5 md:p-8 flex flex-col gap-4 md:gap-6 transform translate-y-0 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+      
+      <!-- Headline -->
+      <div class="text-center shrink-0">
+        <span class="text-5xl md:text-6xl" id="modal-emoji">🎉</span>
+        <h2 class="text-2xl md:text-4xl font-black text-[#5fa052] mt-1 md:mt-2" id="modal-title">答對了！太厲害了！</h2>
+      </div>
+
+      <!-- Dish Info and Story -->
+      <div class="bg-[#f5eae1] border-2 border-[#2b221a] p-4 md:p-5 rounded-xl flex flex-col gap-2 md:gap-3 shrink-0">
+        
+        <!-- 料理真實圖片 (Real Dish Image) -->
+        <div class="w-full h-40 md:h-56 rounded-lg border-2 border-[#2b221a] flex items-center justify-center retro-shadow-sm mb-1 relative overflow-hidden bg-[#e6dfd5] shrink-0">
+          <div id="modal-dish-image-container" class="w-full h-full flex items-center justify-center overflow-hidden font-bold text-[#8a3324]/50 [&_img]:w-full [&_img]:h-full [&_img]:object-cover transition-opacity duration-300">
+            <!-- 系統會將此處的文字轉換為真實寫實圖片 -->
+          </div>
+        </div>
+
+        <h3 id="modal-dish-name" class="text-xl md:text-3xl font-black text-[#8a3324] border-b-2 border-[#2b221a]/10 pb-2">
+          滷肉飯 (Lu Rou Fan)
+        </h3>
+        <p id="modal-dish-story" class="text-base md:text-xl text-[#2b221a] leading-relaxed">
+          這是道地美食的故事，介紹古早味做法和文化背景。
+        </p>
+      </div>
+
+      <!-- Next Level Button -->
+      <button onclick="closeFeedbackAndNext()" class="w-full shrink-0 bg-[#5fa052] hover:bg-[#4d8641] text-white font-black text-xl md:text-2xl py-3 px-6 rounded-xl border-2 border-[#2b221a] retro-shadow-sm transition-all transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none">
+        前往下一關 ➡️
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center text-sm md:text-base font-bold text-[#8c7b6c] mt-4">
+    🏮 灶腳香氣傳千里，經典美味永流傳 🏮
+  </footer>
+
+  <!-- 隱藏的圖片資產庫 (直接抓取最寫實的照片/圖片，並改用數字 ID 避免中文抓取錯誤) -->
+  <div id="image-assets" style="display: none;">
+    <div id="img-1"></div>
+    <div id="img-2"></div>
+    <div id="img-3"></div>
+    <div id="img-4"></div>
+    <div id="img-5"></div>
+    <div id="img-6"></div>
+    <div id="img-7"></div>
+    <div id="img-8"></div>
+    <div id="img-9"></div>
+    <div id="img-10"></div>
+    <div id="img-11"></div>
+    <div id="img-12"></div>
+    <div id="img-13"></div>
+    <div id="img-14"></div>
+    <div id="img-15"></div>
+    <div id="img-16"></div>
+    <div id="img-17"></div>
+    <div id="img-18"></div>
+    <div id="img-19"></div>
+    <div id="img-20"></div>
+    <div id="img-21"></div>
+    <div id="img-22"></div>
+    <div id="img-23"></div>
+    <div id="img-24"></div>
+    <div id="img-25"></div>
+    <div id="img-26"></div>
+    <div id="img-27"></div>
+    <div id="img-28"></div>
+    <div id="img-29"></div>
+    <div id="img-30"></div>
+    <div id="img-31"></div>
+  </div>
+
+  <!-- Sound Effects Synthesis (Web Audio API) -->
+  <script>
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+      }
+    }
+
+    // Play Synth Sounds
+    function playSound(type) {
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(400, now);
+          osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === 'unlock') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.setValueAtTime(600, now + 0.08);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'correct') {
+          // Cheerful chime
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        } else if (type === 'wrong') {
+          // Buzzer sound
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.linearRampToValueAtTime(100, now + 0.3);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'win') {
+          // Glorious fanfare
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(783.99, now + 0.15); // G5
+          osc.frequency.setValueAtTime(659.25, now + 0.3); // E5
+          osc.frequency.setValueAtTime(1046.50, now + 0.45); // C6
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.8);
+          osc.start(now);
+          osc.stop(now + 0.8);
+        }
+      } catch (e) {
+        console.log('Audio playback ignored or failed', e);
+      }
+    }
+  </script>
+
+  <!-- Game Logic -->
+  <script>
+    // Expanded Quiz Data: 31 questions with 6 progressive hints each
+    const questionsDatabase = [
+      {
+        id: 1,
+        correctAnswer: "滷肉飯",
+        choices: ["滷肉飯", "爌肉飯", "雞肉飯", "豬腳飯"],
+        hints: [
+          "1. 它是台灣最民主、最普遍的國民美食，街頭巷尾隨處可見。",
+          "2. 靈魂在於將切丁的五花肉與濃郁的紅蔥頭用慢火細熬，香氣逼人。",
+          "3. 滷汁帶有豐富的膠質，吃完後雙唇會留有一點黏黏的幸福感。",
+          "4. 傳統的擺盤常常會搭配一片解膩的黃色醃蘿蔔（Takuan）。",
+          "5. 曾被國際媒體 CNN 報導，名列台灣必吃美食排行榜的第一名。",
+          "6. 它的名字在台灣南北部有著不同的叫法（南部常稱它為「肉燥飯」）。"
+        ],
+        story: "「滷肉飯」是台灣小吃的無冕之王。台灣南北部作法略有不同，北部多為切丁的帶皮五花肉，滷得膠質四溢；南部則偏好肉燥，且口味帶有些微甘甜。一碗香噴噴的白飯淋上發亮的滷肉汁，就是台灣人心中最深刻的家鄉味！",
+        emoji: "🍚"
+      },
+      {
+        id: 2,
+        correctAnswer: "蚵仔煎",
+        choices: ["大腸包小腸", "蚵仔煎", "甜不辣", "生炒花枝"],
+        hints: [
+          "1. 傳說源自鄭成功軍隊在缺糧時，為了代替糧食而發明的應急煎餅。",
+          "2. 完美的黃金組合是結合了新鮮海鮮、土雞蛋以及當季蔬菜（如小白菜或茼蒿）。",
+          "3. 製作時使用太白粉水（或番薯粉水）勾芡，在鐵板上煎出Q彈黏稠且邊緣微酥的粉漿。",
+          "4. 食用時必淋上特調的粉紅色甜辣紅醬，是這道料理味道平衡的關鍵。",
+          "5. 它是各大夜市代表性的排隊常客，煎台上的滋滋聲令人垂涎三尺。",
+          "6. 裡面的海鮮主角被譽為「海洋中的牛奶」，生長在台灣西海岸的潮間帶。"
+        ],
+        story: "「蚵仔煎」展現了早期台灣社會面對物資匱乏時的飲食智慧。利用地瓜粉水、現採鮮蚵和一把蔬菜在鐵板上交融，再淋上特製甜辣醬。滑嫩、Q彈、酥脆三重口感交織，是去台灣夜市絕對不能錯過的第一首選！",
+        emoji: "🍳"
+      },
+      {
+        id: 3,
+        correctAnswer: "豬血糕",
+        choices: ["米血糕", "豬血糕", "糯米腸", "黑輪"],
+        hints: [
+          "1. 曾被國外旅遊網站評為「全球十大怪異食物」之首，但對台灣人來說卻是人間美味。",
+          "2. 它是以新鮮豬血與圓糯米混合蒸製而成的深黑色糕點，飽足感十足。",
+          "3. 最經典的街頭吃法是插在竹籤上，像冰棒一樣拿在手裡邊走邊吃。",
+          "4. 吃之前必須在沾滿特製醬油膏後，再滾上一圈厚厚、香氣十足的花生粉。",
+          "5. 「香菜控」的靈魂所在！最頂端一定會鋪滿新鮮翠綠的香菜末。",
+          "6. 在街頭攤位上，它們通常整整齊齊地排在蒸籠裡，伴隨炊煙與花生香。"
+        ],
+        story: "「豬血糕」是將豬血與糯米結合，經蒸煮、沾醬、裹粉、添香菜四大步驟完成。原本是資源匱乏時珍惜食材的智慧結晶，如今演變成風靡全台的夜市百搭小吃，不論是清蒸、油炸還是加入滷味與火鍋都超級對味！",
+        emoji: "🍢"
+      },
+      {
+        id: 4,
+        correctAnswer: "彰化肉圓",
+        choices: ["水晶餃", "彰化肉圓", "碗粿", "草仔粿"],
+        hints: [
+          "1. 它的外皮通常是以番薯粉（地瓜粉）製作，呈現出半透明且極具嚼勁（Q彈）的視覺與口感。",
+          "2. 內餡極為扎實，主要由調味過的豬肉塊、脆口筍絲組成，有時還會加入一整朵香菇。",
+          "3. 傳統的最經典作法是用低溫油鍋「浸」熟（溫油慢炸），使外皮保持彈性而不焦硬。",
+          "4. 老饕吃法：吃完肉圓後，要把碗底剩餘的甜辣醬與餡料汁，沖入店家免費提供的大骨湯一併喝下。",
+          "5. 它的外形很像一個微縮版的飛碟，圓滾滾地躺在油鍋裡浮沉。",
+          "6. 它是台灣中部「彰化」最具歷史代表性的百年傳統地方小吃。"
+        ],
+        story: "「彰化肉圓」源自於十九世紀末彰化北斗一帶，因水災賑災而將地瓜粉製成粿發放。後來演變為包入豬肉與筍絲。中南部流行的「油炸肉圓」皮Q肉香，這道點心充分展現了台灣人對地瓜粉加工技術的精湛掌握！",
+        emoji: "🛸"
+      },
+      {
+        id: 5,
+        correctAnswer: "薑母鴨",
+        choices: ["羊肉爐", "薑母鴨", "藥燉排骨", "麻油雞"],
+        hints: [
+          "1. 這是台灣人在冬季禦寒、立冬進補時，不約而同首選的超人氣鍋物。",
+          "2. 湯頭使用大量的老薑、黑麻油以及大量米酒，經過大火爆炒與燉煮，酒香混合著辛辣。",
+          "3. 靈魂肉類必須使用肉質結實、耐煮且富含咬勁的「紅面番鴨」。",
+          "4. 最地道的老字號店家會堅持在桌上放上一個發紅的「碳火爐」來慢燉，增添一絲柴炭燻香。",
+          "5. 吃的時候，鴨肉與配料一定要沾特調的「豆腐乳醬」或「辣醬油」才是老饕公式。",
+          "6. 剛喝下一碗湯時，身體會立刻感到一陣暖流，臉頰甚至會因為微醺與老薑的辣度而紅通通。"
+        ],
+        story: "「薑母鴨」融合了中藥材與食補概念，黑麻油、老薑與米酒的結合在中醫理論中具有溫補、散寒的功效。圍繞在炭火爐旁看著高湯滾沸，在寒冬中與親友一邊哈氣一邊大啖鴨肉，是台灣最具人情味的冬天街景！",
+        emoji: "🦆"
+      },
+      {
+        id: 6,
+        correctAnswer: "蚵仔麵線",
+        choices: ["當歸鴨麵線", "肉羹麵", "蚵仔麵線", "切仔麵"],
+        hints: [
+          "1. 它的湯頭通常會使用大量的柴魚片高湯打底，並用太白粉勾芡出黏稠濃郁的羹湯糊。",
+          "2. 鍋中的主體是呈現紅褐色、久煮不爛、絲絲分明的細長手工麵條。",
+          "3. 最經典的「雙拼主角」是經過滷製的Q彈大腸（或粉腸）以及外表裹粉保鮮的鮮蚵。",
+          "4. 盛碗上桌後，必須大量添入蒜泥、烏醋、特製辣油與大把的香菜，才是完美的調味。",
+          "5. 許多街邊小店或廟口攤位前，常能看見顧客「站著端一碗」直接用湯匙，甚至不用筷子吃完的奇特街景。",
+          "6. 它是台灣從清晨早餐到深夜宵夜，二十四小時在不同街角都能找到的究極庶民小吃。"
+        ],
+        story: "「大腸蚵仔麵線」是源自台灣農村的代表性料理。農夫們在農忙後用簡單的紅麵線與高湯勾芡來招待幫忙的鄰里，後來加入了沿海的蚵仔與大腸。一碗看似簡單的麵線糊，融合了柴魚的鮮、蒜泥的辛與烏醋的酸，風味層次極其驚人！",
+        emoji: "🍜"
+      },
+      {
+        id: 7,
+        correctAnswer: "刈包",
+        choices: ["刈包", "肉夾饃", "漢堡", "春捲"],
+        hints: [
+          "1. 它在國際上被廣泛稱為「台灣漢堡 (Taiwanese Burger)」。",
+          "2. 外觀是一個半圓形的白色蒸饅頭，將其從中間切開夾入豐富的內餡。",
+          "3. 傳統最經典的內餡是肥瘦適中的滷五花肉、酸菜，以及大量的香菜。",
+          "4. 最後一定會撒上一層甜甜的「花生粉」和糖粉，形成獨特的鹹甜交織風味。",
+          "5. 因為它夾肉的形狀酷似「老虎咬著一塊豬肉」，因此在台灣也有「虎咬豬」的趣味俗稱。",
+          "6. 在台灣尾牙（農曆十二月十六）的習俗中，大家一定會吃它，象徵把一整年的壞運全部咬掉、大口吃進財富。"
+        ],
+        story: "「刈包」是台灣經典的傳統點心。白嫩的麵皮包著入口即化的爌肉、酸菜與香氣四溢的花生粉。它在尾牙時吃有「咬錢」的意思（因為形狀像錢包），如今更成功走上國際舞台，成為全球知名的精緻街頭小吃！",
+        emoji: "🌮"
+      },
+      {
+        id: 8,
+        correctAnswer: "大腸包小腸",
+        choices: ["大腸包小腸", "米糕", "糯米腸", "烤生蠔"],
+        hints: [
+          "1. 這是台灣夜市最經典的「碳烤雙重奏」，香氣能飄散整條街。",
+          "2. 它是用體積較大的糯米腸包裹著體積較小的台式烤香腸。",
+          "3. 糯米腸中剖後會抹上醬油膏、甜辣醬，並夾入酸菜、大蒜、小黃瓜或菜脯等配料。",
+          "4. 在許多傳統攤位旁，顧客甚至可以跟老闆玩「骰子（打香腸）」來決定可以得到幾條香腸。",
+          "5. 吃的時候多用塑膠袋將其捲成圓筒狀，像轉牙膏一樣邊轉邊吃，非常方便。",
+          "6. 它是碳烤糯米腸與黑豬肉肉質香腸在炭火上烤得滋滋作響的靈魂結合。"
+        ],
+        story: "「大腸包小腸」源於台灣中南部的炭烤小吃，原本是工地的下午點心，後來演變成風靡全台的夜市天王。炭烤後的炭香、糯米的軟Q、香腸爆汁的肉香完美結合，是台灣獨特的街頭飲食奇觀！",
+        emoji: "🌭"
+      },
+      {
+        id: 9,
+        correctAnswer: "地瓜球",
+        choices: ["芝麻球", "地瓜球", "炸香蕉", "白糖粿"],
+        hints: [
+          "1. 它是夜市最療癒、最受小朋友和年輕人喜愛的油炸甜點。",
+          "2. 製作材料極其單純，主要是地瓜泥、地瓜粉以及砂糖捏成的小麵團。",
+          "3. 油炸過程中，老闆需要用大漏勺不斷「用力壓擠」油鍋中的金黃小球。",
+          "4. 越壓它反而會膨脹得越大，內部形成奇妙的「中空」酥脆構造。",
+          "5. 口感外酥內Q，帶著香甜的地瓜芬芳，有時候也會有紫地瓜的紫色版本。",
+          "6. 它是以杯裝或袋裝兜售，並用竹籤插著吃，是逛夜市時最百搭的解饞零嘴。"
+        ],
+        story: "「地瓜球」（南部有時稱 QQ 球）完美體現了台灣地瓜的美味與彈性。在油炸時「壓、擠、膨脹」的繁複工序下，小麵團變成了外脆內Q的中空黃金球，充滿空氣感與嚼勁，是大人小孩都無法抗拒的夜市甜食！",
+        emoji: "🟡"
+      },
+      {
+        id: 10,
+        correctAnswer: "鹽酥雞",
+        choices: ["炸雞排", "鹽酥雞", "東山鴨頭", "烤雞屁股"],
+        hints: [
+          "1. 它是台灣宵夜界的「不二霸主」，油炸的香氣簡直是減肥者的終極惡夢。",
+          "2. 主角是切成一口大小的無骨（或帶骨）雞肉塊，經過醬油、五香粉蒜頭醃製。",
+          "3. 下油鍋炸到金黃酥脆後，起鍋前老闆一定會丟入一大把「九層塔」一同油炸增香。",
+          "4. 最後灑上靈魂的「特調胡椒鹽」與辣椒粉，香氣逼人，让人一口接一口。",
+          "5. 攤位上通常還會陳列甜不辣、四季豆、百頁豆腐、雞皮等幾十種配料任君挑選。",
+          "6. 通常裝在紙袋裡，拿著長竹籤在深夜的客廳裡配電視，是台灣人最日常的救贖。"
+        ],
+        story: "「鹽酥雞」自1970年代在台北街頭誕生後，便演變成台灣特有的宵夜文化。鹹香的雞肉伴著九層塔的強烈香氣，再搭配各式炸物，是台灣人加班後、週末夜晚最溫馨也最罪惡的美味記憶！",
+        emoji: "🍗"
+      },
+      {
+        id: 11,
+        correctAnswer: "藥燉排骨",
+        choices: ["十全大補湯", "藥燉排骨", "肉骨茶", "薑母鴨"],
+        hints: [
+          "1. 它是台灣最經典的四季中藥溫補湯品，尤以士林夜市與饒河街夜市最為聞名。",
+          "2. 湯頭成黑褐色，散發出濃郁卻順口不苦澀的漢方中藥與當歸、黃耆、熟地香氣。",
+          "3. 鍋內裝滿了長條狀的豬肋排（或雜骨），高高堆起在鋼鍋中慢火熬煮。",
+          "4. 吃法是用手直接抓起肋排，啃咬排骨上軟嫩的肉質，再細細吸吮骨髓中的湯汁。",
+          "5. 店家通常會提供特製的豆瓣醬與辣醬油，讓顧客沾著溫熱的排骨肉一同食用。",
+          "6. 寒流來襲時喝下一碗熱氣騰騰的藥膳湯，雙手和身體會立刻暖活起來。"
+        ],
+        story: "「藥燉排骨」是以十全大補湯為基礎，改良出更適合台灣人胃口的藥膳。排骨肉在長時間慢火燉煮下，完全吸收了中藥的甘甜與大骨精華，既能補身又是不可多得的美味宵夜！",
+        emoji: "🥣"
+      },
+      {
+        id: 12,
+        correctAnswer: "黑白切",
+        choices: ["滷味", "黑白切", "鹽水雞", "鹹酥雞"],
+        hints: [
+          "1. 這不是單一一道菜，而是一種盛行於台灣麵攤、極具隨興色彩的點菜與切料文化。",
+          "2. 名字源於台語「黑白（Hek-pe̍h，意為隨意、隨便）」與「切（Tshiat，意為切片、燙料）」。",
+          "3. 檯面上會陳列各式豬內臟（如粉腸、生腸、隔間肉、嘴邊肉）與豆腐、海帶等。",
+          "4. 顧客不需看菜單，直接跟老闆用手指點菜，老闆隨即在滾水中燙熟並切盤。",
+          "5. 裝盤後一定會鋪上大量的生薑絲、並淋上濃郁的醬油膏與香油調味。",
+          "6. 它是台灣人吃陽春麵、切仔麵時，桌上絕對不可或缺的靈魂配菜搭檔。"
+        ],
+        story: "「黑白切」（南部也常稱意麵攤的『滷味/黑白切』）展現了早期台灣社會愛惜食材、將豬隻各部位物盡其用，以及隨性自在的飲食智慧。清燙的鮮甜肉質配上薑絲與醬油膏，是最質樸但也最耐吃的台式好味道！",
+        emoji: "🐷"
+      },
+      {
+        id: 13,
+        correctAnswer: "擔仔麵",
+        choices: ["擔仔麵", "牛肉麵", "榨菜肉絲麵", "陽春麵"],
+        hints: [
+          "1. 它是源自台南、具有一百多年歷史的傳奇台灣麵食代表。",
+          "2. 名字來源於早期小販用「扁擔」挑著爐火、麵條與高湯沿街叫賣的景象。",
+          "3. 麵條主要使用Q彈的油麵，份量通常精緻小巧（大約三兩口就能吃完）。",
+          "4. 靈魂在於熬煮多時、極致濃郁的肉燥，以及用大量蝦頭慢火熬成鮮甜的「鮮蝦高湯」。",
+          "5. 傳統的配料非常固定：一尾去殼熟蝦、幾片蒜泥、烏醋以及少許香菜末。",
+          "6. 早期台南漁民在「度小月」（颱風季節無法出海）時，以此麵維持生計，因此又稱「度小月」。"
+        ],
+        story: "「擔仔麵」是台南精緻飲食文化的象徵。利用蒜泥的辛辣、烏醋的酸香與鮮蝦肉燥高湯的甘甜，在小巧的碗中呈現出極高層次的風味。百年前挑扁擔的微弱燈火，如今已成了點亮台灣美食版圖的耀眼星光！",
+        emoji: "🍜"
+      },
+      {
+        id: 14,
+        correctAnswer: "碗粿",
+        choices: ["肉圓", "碗粿", "米糕", "甜不辣"],
+        hints: [
+          "1. 它是台灣經典的古早味米食早餐，用陶碗盛裝蒸熟後直接食用。",
+          "2. 作法是將在來米磨成米漿，倒入碗中，並加入香菇、鴨蛋黃、豬肉塊與油蔥酥一併蒸熟。",
+          "3. 傳統北部多為純白米漿做成，食用時淋醬；南部則會將肉燥直接混入米漿中，呈現誘人的「黑碗粿」色澤。",
+          "4. 吃的時候，老饕會用扁平的竹籤或叉子，在碗裡俐落地劃成四瓣，沿著碗緣挖起吃。",
+          "5. 頂端通常會鋪上大量炒得鹹香、帶有水分的炒菜脯（蘿蔔乾）來增加層次感。",
+          "6. 口感軟嫩綿密，充滿米香，淋上偏甜的古早味油膏與蒜泥堪稱一絕。"
+        ],
+        story: "「碗粿」是台灣稻米文化深厚底蘊的結晶。香Q的在來米漿融合了香菇、蛋黃與肉燥的精華。軟綿的口感在口中化開，散發純粹的米香與滷肉鹹香，是中南部民眾心中最難以割捨的經典晨光美味！",
+        emoji: "🥣"
+      },
+      {
+        id: 15,
+        correctAnswer: "筒仔米糕",
+        choices: ["八寶飯", "筒仔米糕", "油飯", "肉粽"],
+        hints: [
+          "1. 它是將糯米與配料放入一個個小圓筒中蒸熟的傳統台式米食點心。",
+          "2. 早期傳統是使用「竹筒」來蒸，現在則多改用鐵筒或瓷筒來製作。",
+          "3. 製作時會先在筒底鋪上炒香的滷肉、香菇、紅蔥頭或肉鬆，再填入糯米一同蒸透。",
+          "4. 當客人點餐時，店家會將小筒「倒扣」翻轉在盤子上，形成漂亮的圓柱狀頂著滷肉。",
+          "5. 食用時必定會淋上粉紅色的甜辣醬、醬油膏，有時還會撒上一些香菜或香鬆。",
+          "6. 糯米粒粒分明且緊密吸飽了滷汁的精華，口感濕潤、軟糯卻不黏牙。"
+        ],
+        story: "「筒仔米糕」與「油飯」或「肉粽」雖然都是糯米家族，但利用圓筒倒扣的作法讓它的配料精華完美匯聚在米糕頂端。每一口糯米都飽含肉汁與紅蔥香氣，是台灣中南部隨處可見的平民小吃珍寶！",
+        emoji: "🍘"
+      },
+      {
+        id: 16,
+        correctAnswer: "淡水阿給",
+        choices: ["淡水阿給", "甜不辣", "油豆腐", "肉圓"],
+        hints: [
+          "1. 它是新北市淡水區最富盛名、僅此一家別無分號的在地代表性發明小吃。",
+          "2. 名字來源非常有趣，是日文「油豆腐（Abura-age，油揚げ）」的音譯簡稱。",
+          "3. 它是將正方形的油豆腐中間挖空，填入炒過的Q彈「冬粉（粉絲）」作為內餡。",
+          "4. 接著使用新鮮的「魚漿」封口，放入蒸籠中蒸熟，防止冬粉在蒸煮過程中掉出來。",
+          "5. 上桌前，店家會淋上帶有甜辣味、由甜辣醬、味醂與味噌調製的特製紅醬汁。",
+          "6. 享用時，通常會用筷子將豆腐皮劃開，讓裡面的冬粉充分吸飽特調的甜辣醬汁再大口吃下。"
+        ],
+        story: "「阿給」是1965年由淡水楊鄭錦文女士發明的應急創意小吃。外層多汁的油豆腐、內層Q彈的冬粉，再加上魚漿的鮮美與甜辣醬的洗禮，成了淡水老街最閃耀的美味地標！",
+        emoji: "🍢"
+      },
+      {
+        id: 17,
+        correctAnswer: "潤餅",
+        choices: ["刈包", "潤餅", "蔥抓餅", "草仔粿"],
+        hints: [
+          "1. 它是台灣人在「清明節」和「寒食節」時，全家圍坐一起動手包的傳統美食。",
+          "2. 主角是極薄、帶有嚼勁、在發熱鐵板上用麵團迅速擦拭（甩麵糊）做成的半透明圓形餅皮。",
+          "3. 內餡極為豐盛，包含高麗菜、豆芽菜、紅糟肉、香菜、蛋酥、豆干絲與酸菜等。",
+          "4. 鹹配料在包入前必須徹底瀝乾水分，否則容易使薄如蟬翼的餅皮破損破裂。",
+          "5. 最靈魂的調味是一大匙「花生粉」混合著「糖粉」，甜甜鹹鹹非常爽口。",
+          "6. 整體包好後像一個巨大的白色春捲，不需要經過油炸，直接用手拿著大口咬下。"
+        ],
+        story: "「潤餅」（春捲）不僅是一道美食，更是台灣清明時節重要的家族凝聚儀式。豐富的蔬菜、肉絲與蛋酥裹入現拉餅皮中，撒上香甜花生粉，一口咬下滿是多汁甘甜與爽脆，是最具節慶溫度的古早味！",
+        emoji: "🌯"
+      },
+      {
+        id: 18,
+        correctAnswer: "草仔粿",
+        choices: ["紅龜粿", "草仔粿", "碗粿", "麻糬"],
+        hints: [
+          "1. 它是台灣傳統清明祭祖（培墓）時最常使用的綠色糯米糕點，具有保佑子孫平安的寓意。",
+          "2. 它的綠色外皮是將糯米與「鼠麴草」或「艾草」汁一同揉捏而成，帶有淡淡的天然草本香氣。",
+          "3. 外皮口感極其Q彈黏糯，散發出淡淡的微甜與草香，底層通常墊著一張黃色香蕉葉防黏。",
+          "4. 最受歡迎的傳統內餡是炒得香氣四溢、黑胡椒味濃郁的「蘿蔔絲乾（菜脯米）」、香菇和蝦米。",
+          "5. 口感是絕妙的「外皮甜Q、內餡鹹香」，兩者在口中碰撞出驚人的和諧美味。",
+          "6. 在九份老街上，這款散發草綠色光澤的小點心永遠是遊客大排長龍的伴手禮首選。"
+        ],
+        story: "「草仔粿」呈現了台灣米食與在地植物（艾草、鼠麴草）融合的古老智慧。充滿草本清香的微甜糯米皮，包裹著辛香鹹甜的炒菜脯米。那種懷舊的滋味，是無數台灣人心中最深切的阿嬤味道！",
+        emoji: "🟢"
+      },
+      {
+        id: 19,
+        correctAnswer: "麻油雞",
+        choices: ["羊肉爐", "麻油雞", "薑母鴨", "藥燉排骨"],
+        hints: [
+          "1. 它是台灣女性「坐月子」產後調理，以及冬令進補時最深入人心的麻油溫補湯品。",
+          "2. 製作時會先用黑麻油、大量「老薑片」在熱鍋中用慢火爆香，直到老薑邊緣呈現微焦捲曲狀。",
+          "3. 接著放入結實的雞肉塊大火翻炒，最後倒入大量的純米酒和水進行燉煮。",
+          "4. 燉煮好後，湯頭上會浮著一層亮黃色的香濃麻油，酒香與薑辣味直衝腦門。",
+          "5. 老饕在吃的時候，常常會配上一盤淋上麻油與油蔥酥的「麵線」一同享用。",
+          "6. 許多人在寒冬喝下這碗湯後，因為酒香與溫熱，身體會立刻發汗、臉頰紅潤。"
+        ],
+        story: "「麻油雞」是台灣飲食中「醫食同源」的最佳寫照。黑麻油爆香老薑，再以米酒將雞肉甜味徹底逼出，湯頭甘醇溫潤。這不僅是冬天的禦寒神物，更是台灣人代代相傳、富含母愛與關懷的生命之湯！",
+        emoji: "🍲"
+      },
+      {
+        id: 20,
+        correctAnswer: "鼎邊趖",
+        choices: ["鼎邊趖", "肉羹麵", "台南切仔麵", "粄條"],
+        hints: [
+          "1. 它是基隆廟口夜市最著名的百年傳統招牌美食，在全台其他地方非常罕見。",
+          "2. 名字中的「趖（Sô）」是一個台語生僻字，意思是「緩慢爬行、滑動」。",
+          "3. 製作時，老闆會將米漿沿著燒紅的「大鼎（大鐵鍋）」邊緣潑灑一圈。",
+          "4. 米漿在鼎邊受熱、迅速凝固並微捲，隨後用鏟子將其撥入鍋中的滾水裡煮熟。",
+          "5. 這種白色呈片狀的米製品，口感比粄條還要Q彈、滑嫩且富有嚼勁。",
+          "6. 湯頭多由金針菇、香菇、金鉤蝦、肉羹及魷魚熬製，湯汁清甜，鮮味十足。"
+        ],
+        story: "「鼎邊趖」源自福州，在基隆廟口發揚光大。看著老闆將米漿在鍋邊圓潤揮灑，米片滑入高湯，既是精湛的視覺表演，更是滑溜、清甜兼具的基隆港口美食傳奇！",
+        emoji: "🍲"
+      },
+      {
+        id: 21,
+        correctAnswer: "生炒花枝",
+        choices: ["蚵仔煎", "生炒花枝", "烤魷魚", "糖醋魚"],
+        hints: [
+          "1. 它是士林夜市最經典的「猛火快炒」羹湯代表，攤位前的沖天爐火極具視覺張力。",
+          "2. 主角是切得十分厚實、刻有漂亮花刀的鮮美花枝（烏賊）塊。",
+          "3. 快炒時，會將花枝與大片的高麗菜、筍片放入鐵鍋，在極高溫下迅速翻炒以保持脆度。",
+          "4. 接著倒入高湯，並用太白粉勾芡成濃稠的羹湯，最後淋上大量的「烏醋」與砂糖調味。",
+          "5. 它的湯頭風味具有極其鮮明的「酸酸甜甜」南部台式甜度風格，十分開胃。",
+          "6. 咬下去時，花枝肥美彈牙、高麗菜清脆，帶著大火快炒特有的焦香「鑊氣」。"
+        ],
+        story: "「生炒花枝」是士林夜市的代表作。用猛火在極短時間內封鎖住花枝的鮮甜與水分，搭配酸甜濃郁的羹湯。大火在夜市鐵鍋中閃爍，成就了這一碗熱氣騰騰、口感Q脆的極致庶民美味！",
+        emoji: "🦑"
+      },
+      {
+        id: 22,
+        correctAnswer: "薑汁番茄",
+        choices: ["芒果冰", "薑汁番茄", "糖葫蘆", "水果沙拉"],
+        hints: [
+          "1. 這是南台灣（高雄、屏東、台南）特有、歷史悠久的冰果室「靈魂靈丹」吃法。",
+          "2. 主角是切得一口大小的紅綠相間「黑柿番茄」（外皮帶點綠色、肉質較酸脆的品種）。",
+          "3. 最神奇、最關鍵的是它的「黑色靈魂沾醬」，由醬油膏、砂糖與大量老薑泥調製而成。",
+          "4. 有些傳統老店還會在醬汁中加入些許「甘草粉」來增加甘甜度與古早味層次。",
+          "5. 這種「番茄配老薑醬油」的組合，讓許多北方遊客第一次看到時感到萬分震驚與新奇。",
+          "6. 沾醬入口時，番茄的酸脆、糖的甜、醬油的鹹與薑泥的辛辣在舌尖交織，口感意外的和諧順口。"
+        ],
+        story: "「薑汁番茄」是南部冰果室不可動搖的霸主。利用偏酸的黑柿番茄沾上熱辣薑泥與鹹甜醬油膏。這種看似奇特的組合，卻能在炎熱的南部達到消暑、去寒、平衡脾胃的妙用，是絕對要嘗試的南部限定古早味！",
+        emoji: "🍅"
+      },
+      {
+        id: 23,
+        correctAnswer: "愛玉冰",
+        choices: ["仙草凍", "愛玉冰", "粉圓冰", "杏仁豆腐"],
+        hints: [
+          "1. 它的原料是台灣獨有、世界僅此一處生長在阿里山等高海拔山區的藤本植物果實。",
+          "2. 製作過程非常奇妙，需要將果實中的種子刮下，放入絲襪或紗布袋中在冷水裡「手洗/搓揉」。",
+          "3. 藉由手部搓揉釋放出天然果膠，在室溫下靜置一會兒，就會自然凝固成淡黃色、半透明的果凍狀。",
+          "4. 它本身幾乎沒有任何味道，因此吃的時候一定要搭配新鮮的「檸檬汁」與古早味糖水。",
+          "5. 口感極其滑嫩細緻，入口即化，是台灣炎夏最天然、最具代表性的消暑、解渴聖品。",
+          "6. 早期常能在街角看到一個大玻璃盆中盛放著一整塊黃澄澄的愛玉，老闆用刀劃開分裝的懷舊畫面。"
+        ],
+        story: "「愛玉」是台灣大自然的珍貴饋贈，其「洗愛玉」的凝膠過程更是台灣獨創。冰涼、滑嫩的愛玉配上酸甜的檸檬糖水，在炎夏午後大口喝下，瞬間暑氣全消，是純天然、無添加的究極古早味甜品！",
+        emoji: "🍋"
+      },
+      {
+        id: 24,
+        correctAnswer: "珍珠奶茶",
+        choices: ["黑糖鮮奶", "珍珠奶茶", "冬瓜青茶", "木瓜牛奶"],
+        hints: [
+          "1. 它是紅遍全球、足以代表台灣在世界餐飲界立足的「光榮國民飲料」。",
+          "2. 誕生於1980年代的台中（或台南），是由香濃的奶茶與Q彈的粉圓結合的偉大發明。",
+          "3. 裡的粉圓通常是用黑糖慢火熬煮，外表成深黑色，在台灣常被親切地稱為「珍奶」。",
+          "4. 為了喝這杯飲料，催生了專門為它設計的「寬口粗吸管」，可以一邊吸飲料一邊咬珍珠。",
+          "5. 「波霸」是這款飲料中大顆珍珠的代名詞，嚼勁十足，越嚼越香。",
+          "6. 現今在世界各地，不論是東京、紐約、倫敦還是巴黎，都能看到人們手持這杯台灣奇蹟排隊。"
+        ],
+        story: "「珍珠奶茶」將台灣傳統的粉圓冰與英式奶茶文化結合，創造了全新的多層次口感體驗。它不僅風靡全台，更席捲全球，成為現代茶飲界最具辨識度的台灣文化符號！",
+        emoji: "🧋"
+      },
+      {
+        id: 25,
+        correctAnswer: "太陽餅",
+        choices: ["綠豆椪", "太陽餅", "鳳梨酥", "牛舌餅"],
+        hints: [
+          "1. 它是台灣中部「台中市」最經典、最著名的代表性傳統漢式糕點伴手禮。",
+          "2. 外觀呈圓形、扁平狀，表面是成百上千層、一碰就會碎裂掉落的雪白酥皮。",
+          "3. 內餡是使用麥芽糖製成的軟糯糖膏，口感香甜、柔軟、溫潤且不黏牙。",
+          "4. 它的名字由來是因為圓圓黃黃的外形，看起來就像一輪溫暖的金色太陽。",
+          "5. 傳統吃法是將其泡在熱茶、熱牛奶中，讓酥皮與麥芽糖化開，像糊粥一樣用湯匙舀著吃。",
+          "6. 在台中自由路上，有許多自稱是「創始老店」的店鋪，是旅客造訪台中必買的點心。"
+        ],
+        story: "「太陽餅」原名「麥芽餅」，是台中半世紀以來的代名詞。無數層酥薄的白酥皮包裹著香甜純淨的麥芽糖，鹹甜酥鬆。配上一杯熱茶細細品嚐，是老一輩台灣人最享受的午後時光！",
+        emoji: "🌞"
+      },
+      {
+        id: 26,
+        correctAnswer: "鳳梨酥",
+        choices: ["蛋黃酥", "鳳梨酥", "太陽餅", "芋頭酥"],
+        hints: [
+          "1. 它是台灣最受國際觀光客（尤其是日韓港澳）喜愛、年產值數十億的「金磚伴手禮」。",
+          "2. 外層是使用奶油、蛋黃與起司粉烘烤而成、奶香味極其濃郁且入口即化的酥皮。",
+          "3. 傳統的內餡是將鳳梨與「冬瓜」一同熬煮，口感較為甜膩且細緻柔軟。",
+          "4. 近年來則流行使用純鳳梨熬煮、帶有粗糙纖維感且偏酸的「土鳳梨酥」內餡。",
+          "5. 在台語習俗中，它的主角名字諧音為「旺來（Ong-lâi）」，代表著好運與興旺前途。",
+          "6. 它通常被做成正方形或長方形的小金磚形狀，外包裝精美，非常適合送禮。"
+        ],
+        story: "「鳳梨酥」將台灣盛產的鳳梨與西式西點技術完美結合。外皮酥香誘人，內餡酸甜適中，更因其「旺來」的吉利諧音，成為逢年過節、商務送禮與各國觀光客來台必定人手多箱的頂級台灣名產！",
+        emoji: "🍍"
+      },
+      {
+        id: 27,
+        correctAnswer: "古早味剉冰",
+        choices: ["芒果冰", "古早味剉冰", "雪花冰", "燒仙草"],
+        hints: [
+          "1. 它是台灣夏日最經典、配料選擇最自由多樣的巨型傳統冰品。",
+          "2. 製作時會使用大型剉冰機將一整塊大冰塊削成如雪花般、帶有顆粒嚼勁的碎冰。",
+          "3. 老麵攤或冰果室會陳列幾十個鐵盆，裝著紅豆、綠豆、芋頭、粉粿、湯圓、仙草等配料。",
+          "4. 點餐時最經典的是「八寶冰」或「四菓冰」，可以任選數種配料堆鋪在盤底。",
+          "5. 最靈魂的調味是一大勺店家親自熬煮、散發焦香與黑糖香氣的「紅糖水」或「黑糖蜜」。",
+          "6. 有時也可以要求淋上濃郁的煉乳，配上一顆古早味布丁，是台灣夏日午後最幸福的交響樂。"
+        ],
+        story: "「剉冰」（八寶冰/黑糖冰）是陪伴無數台灣人長大的夏日記憶。從地瓜圓到軟糯芋頭，每一樣配料都是店家手工慢火熬煮的真功夫。淋上甜而不膩的黑糖水，大口吃下，便是最單純、最暢快的夏日救贖！",
+        emoji: "🍧"
+      },
+      {
+        id: 28,
+        correctAnswer: "台式鹹湯圓",
+        choices: ["芝麻湯圓", "台式鹹湯圓", "餛飩湯", "貢丸湯"],
+        hints: [
+          "1. 它是台灣人在冬至、元宵節，或是結婚喜慶時，用來象徵「圓圓滿滿」的鹹食米食湯品。",
+          "2. 這裡使用的湯圓是沒有包餡的小湯圓（紅白兩色），或是包有豬肉內餡的大湯圓。",
+          "3. 湯頭極為重要，必須先用黑麻油、紅蔥頭、蝦米、香菇絲與豬肉絲在鍋中徹底爆香。",
+          "4. 接著沖入大骨高湯，並滾入大量的當季鮮甜「茼蒿菜」一併煮熟。",
+          "5. 湯頭通常會撒上滿滿的白胡椒粉與芹菜末，味道鹹香濃郁，熱氣騰騰。",
+          "6. 糯米做成的湯圓外皮軟糯無比，配上帶有濃郁紅蔥香的茼蒿大骨湯，是冬夜的極致享受。"
+        ],
+        story: "「台式鹹湯圓」是加泰隆尼亞與中國南方飲食傳入台灣後的在地化結晶。香濃的紅蔥頭大骨湯配上極其軟Q的糯米湯圓，以及被稱為『湯圓靈魂伴侶』的茼蒿。暖熱的滋味，是冬至時節全家團聚最熟悉的味道！",
+        emoji: "🥣"
+      },
+      {
+        id: 29,
+        correctAnswer: "台式炸雞排",
+        choices: ["烤雞排", "台式炸雞排", "鹹酥雞", "炸雞翅"],
+        hints: [
+          "1. 它是全台大小夜市、校園周邊最不可動搖的「邪惡街頭霸王」點心。",
+          "2. 特色是將一整塊雞胸肉橫剖展開、用肉槌拍扁成比少男少女「臉還要大」的巨型片狀。",
+          "3. 經過醬油、大蒜、五香粉醃製後，裹上地瓜粉（粗粒或細粒）下油鍋炸到金黃膨脹。",
+          "4. 剛起鍋時外皮極度酥脆，裡面的雞肉依然保留著滾燙多汁的豐富雞汁。",
+          "5. 老闆在起鍋後，通常會詢問「要切不切？」老饕一致認為不切整塊咬最能鎖住湯汁。",
+          "6. 胡椒鹽的鹹香與微微的辣椒粉，再搭配一杯冰涼珍奶，被尊稱為台灣高熱量「痛快套餐」的首選。"
+        ],
+        story: "「台式炸雞排」於1990年代起風靡全台，超大尺寸、酥脆地瓜粉外皮與多汁肉質是它的註冊商標。這不只是一道美味的下午茶，更是無數台灣學生與上班族排解一天壓力、獲得純粹快樂的靈魂伴侶！",
+        emoji: "🥩"
+      },
+      {
+        id: 30,
+        correctAnswer: "棺材板",
+        choices: ["厚片吐司", "棺材板", "三明治", "披薩"],
+        hints: [
+          "1. 它是源自台南沙卡里巴市場、具有八十年歷史的經典中西合璧創意小吃。",
+          "2. 主角是一整塊厚切的「白吐司」，將其放入油鍋中炸到外表呈現金黃酥脆的硬殼狀。",
+          "3. 接著用刀將炸好的吐司頂部切開一個長方形的「蓋子」，並挖空內部的柔軟吐司肉。",
+          "4. 往吐司的空腔內填滿滾燙濃郁、由雞肉、海鮮、蔬菜與牛奶勾芡熬成的「西式白醬（濃湯）」。",
+          "5. 最後將吐司蓋子蓋回。因為外形呈現長方盒狀，且吃它就像是「撬開棺木」，因此得名。",
+          "6. 食用時必須趁熱用刀叉將酥脆的吐司皮切開，伴著裡面香濃的熱牛奶濃湯一同送入口中。"
+        ],
+        story: "「棺材板」原名「雞肝板」，是1940年代台南許六一先生融合西式濃湯與炸吐司所創。其獨特且驚悚的名字反而讓它聲名大噪，成為造訪台南絕對要親臨品嚐、兼具幽默感與多層次美味的傳奇小吃！",
+        emoji: "🍞"
+      },
+      {
+        id: 31,
+        correctAnswer: "冬瓜茶",
+        choices: ["冬瓜茶", "紅茶", "青草茶", "綠豆湯"],
+        hints: [
+          "1. 它是台灣與蔗糖、青草茶並列三大最具歷史的「古早味三大消暑冷飲」之一。",
+          "2. 原料非常天然，是將大塊的新鮮「冬瓜」削皮切條，與砂糖、黑糖慢火熬煮數小時製成。",
+          "3. 熬煮乾癟後會冷卻凝固成黑褐色的「冬瓜糖磚」，非常便於保存與攜帶。",
+          "4. 飲用時，只需將糖磚 প্রহ糖磚放入大鍋水中煮開融化，再冰鎮或加入冰塊即可大口暢飲。",
+          "5. 湯頭呈現金黃清澈，散發出獨特的冬瓜清香與黑糖焦甜，非常清熱解毒、退火消暑。",
+          "6. 在台南赤崁樓旁，有許多傳承百年的冬瓜茶名店，炎夏時老街上人手一杯排隊消暑。"
+        ],
+        story: "「冬瓜茶」是以手工熬煮冬瓜與糖的台灣傳統飲品，擁有百年歷史。在炎熱潮濕的島嶼氣候中，這杯富含瓜香與黑糖香的甘甜茶湯，是老祖先傳承下來、最天然也最清涼的「退火神仙水」！",
+        emoji: "🥤"
+      }
+    ];
+
+    // Randomized Setup
+    let questions = []; // Active 10 questions for current game
+    let currentQuestionIndex = 0;
+    let globalScore = 0; 
+    let currentQuestionPotential = 100; // Flat 100 points
+    let revealedHintsCount = 1;
+
+    // DOM Elements
+    const screenIntro = document.getElementById('screen-intro');
+    const screenQuiz = document.getElementById('screen-quiz');
+    const screenResult = document.getElementById('screen-result');
+    const globalScoreEl = document.getElementById('global-score');
+    const quizProgressEl = document.getElementById('quiz-progress');
+    const questionPotentialEl = document.getElementById('question-potential');
+    const hintCounterEl = document.getElementById('hint-counter');
+    const hintsContainer = document.getElementById('hints-container');
+    const choicesGrid = document.getElementById('choices-grid');
+    const btnNextHint = document.getElementById('btn-next-hint');
+
+    // Modal elements
+    const modalFeedback = document.getElementById('modal-feedback');
+    const modalEmoji = document.getElementById('modal-emoji');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDishName = document.getElementById('modal-dish-name');
+    const modalDishStory = document.getElementById('modal-dish-story');
+
+    // Initialize Score Display
+    updateGlobalScoreDisplay();
+
+    function updateGlobalScoreDisplay() {
+      globalScoreEl.innerText = globalScore;
+    }
+
+    // Fisher-Yates Shuffle Algorithm to randomize questions
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function startGame() {
+      playSound('click');
+      currentQuestionIndex = 0;
+      globalScore = 0;
+      updateGlobalScoreDisplay();
+
+      // 1. Shuffle all questions from database
+      const shuffledDb = shuffleArray([...questionsDatabase]);
+      
+      // 2. Select first 10 random questions
+      questions = shuffledDb.slice(0, 10);
+      
+      screenIntro.classList.add('hidden');
+      screenResult.classList.add('hidden');
+      screenQuiz.classList.remove('hidden');
+
+      loadQuestion(currentQuestionIndex);
+    }
+
+    function loadQuestion(index) {
+      const q = questions[index];
+      revealedHintsCount = 1;
+      currentQuestionPotential = 100; // Flat score, no more deduction
+
+      // Update UI Progress
+      quizProgressEl.innerText = `第 ${index + 1} / ${questions.length} 題`;
+      questionPotentialEl.innerText = currentQuestionPotential;
+      hintCounterEl.innerText = `已解鎖 1/6 提示`;
+      
+      // Reset Unlock Hint button state
+      btnNextHint.disabled = false;
+      btnNextHint.classList.remove('opacity-50', 'cursor-not-allowed');
+
+      // Render First Hint
+      renderHints();
+
+      // Render Choices
+      renderChoices();
+    }
+
+    function renderHints() {
+      const q = questions[currentQuestionIndex];
+      hintsContainer.innerHTML = '';
+
+      for (let i = 0; i < revealedHintsCount; i++) {
+        const hintText = q.hints[i];
+        const isLatest = (i === revealedHintsCount - 1);
+        
+        const hintDiv = document.createElement('div');
+        // Large readable text, latest hint has a yellow background and animation (Deduction info completely removed)
+        hintDiv.className = `p-4 rounded-xl border-2 border-[#2b221a] text-xl md:text-2xl font-bold transition-all duration-300 transform translate-y-0 ${
+          isLatest ? 'bg-[#fcd34d] text-[#2b221a] retro-shadow-sm scale-[1.01]' : 'bg-white/80 text-[#5c4a3c]'
+        }`;
+        hintDiv.innerText = hintText;
+        hintsContainer.appendChild(hintDiv);
+      }
+    }
+
+    function revealNextHint() {
+      if (revealedHintsCount < 6) {
+        playSound('unlock');
+        revealedHintsCount++;
+        // No deduction here. Score stays flat 100.
+        
+        hintCounterEl.innerText = `已解鎖 ${revealedHintsCount}/6 提示`;
+        renderHints();
+
+        if (revealedHintsCount === 6) {
+          btnNextHint.disabled = true;
+          btnNextHint.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+      }
+    }
+
+    function renderChoices() {
+      const q = questions[currentQuestionIndex];
+      choicesGrid.innerHTML = '';
+
+      // Shuffle current question's choices for variety
+      const shuffledChoices = shuffleArray([...q.choices]);
+      
+      shuffledChoices.forEach(choice => {
+        const button = document.createElement('button');
+        button.className = "w-full bg-white hover:bg-[#f3e8dc] text-[#2b221a] font-black text-2xl md:text-3xl py-4 px-6 rounded-2xl border-4 border-[#2b221a] retro-shadow transition-all transform hover:-translate-y-1 active:translate-y-1 active:shadow-none cursor-pointer flex justify-between items-center";
+        
+        button.innerHTML = `
+          <span>${choice}</span>
+          <span class="text-xl opacity-40">🍽️</span>
+        `;
+        
+        button.onclick = () => checkAnswer(choice, button);
+        choicesGrid.appendChild(button);
+      });
+    }
+
+    function checkAnswer(selectedAnswer, buttonElement) {
+      const q = questions[currentQuestionIndex];
+
+      if (selectedAnswer === q.correctAnswer) {
+        // Success
+        playSound('correct');
+        globalScore += currentQuestionPotential; // +100
+        updateGlobalScoreDisplay();
+
+        // Highlight Button Green
+        buttonElement.classList.remove('bg-white', 'hover:bg-[#f3e8dc]');
+        buttonElement.classList.add('bg-[#5fa052]', 'text-white');
+
+        // Delay slightly then show detailed retro modal popup
+        setTimeout(() => {
+          showFeedbackModal(true, q);
+        }, 300);
+
+      } else {
+        // Incorrect Attempt
+        playSound('wrong');
+        
+        // Visual indicator on button (No score penalty, player can try again!)
+        buttonElement.classList.remove('bg-white', 'hover:bg-[#f3e8dc]');
+        buttonElement.classList.add('bg-[#db4a39]', 'text-white', 'opacity-70');
+        buttonElement.disabled = true;
+        buttonElement.onclick = null; // Disable clicking this wrong one again
+      }
+    }
+
+    function showFeedbackModal(isCorrect, q) {
+      modalEmoji.innerText = isCorrect ? "🎉" : "💡";
+      modalTitle.innerText = isCorrect ? "答對了！金內行！" : "來看正確解答";
+
+      // 更新料理圖案：改用題目 ID 對應真實相片，確保抓取成功
+      const modalImageContainer = document.getElementById('modal-dish-image-container');
+      if (modalImageContainer) {
+        const imgAsset = document.getElementById(`img-${q.id}`);
+        // 檢查如果有抓到且裡面不是空的
+        if (imgAsset && imgAsset.innerHTML.trim() !== '') {
+          modalImageContainer.innerHTML = imgAsset.innerHTML;
+        } else {
+          // 如果真的抓不到圖片，至少顯示大型Emoji作為防呆機制
+          modalImageContainer.innerHTML = `<span class="text-6xl">${q.emoji}</span>`;
+        }
+      }
+
+      modalDishName.innerText = `${q.emoji} ${q.correctAnswer}`;
+      modalDishStory.innerText = q.story;
+
+      modalFeedback.classList.remove('hidden');
+    }
+
+    function closeFeedbackAndNext() {
+      playSound('click');
+      modalFeedback.classList.add('hidden');
+
+      // Move to Next Question
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        loadQuestion(currentQuestionIndex);
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      playSound('win');
+      screenQuiz.classList.add('hidden');
+      screenResult.classList.remove('hidden');
+
+      const maxPossibleScore = questions.length * 100; // 1000
+      document.getElementById('result-final-score').innerText = globalScore;
+
+      // Determine Old-school Taiwanese Food Title
+      let rankTitle = "";
+      let rankDesc = "";
+      let medal = "🥉";
+
+      if (globalScore >= 900) {
+        rankTitle = "🏆 三代單傳·特級大廚神";
+        rankDesc = "這分數簡直太神了！你對台灣古早味料理的理解已經出神入化，連老店阿嬤都要請你當顧問。夜市小吃、街頭弄巷的美味由來你瞭如指掌，是實至名規的頂級台灣老饕！";
+        medal = "👑";
+      } else if (globalScore >= 700) {
+        rankTitle = "🥢 巷仔內·廟口資深老饕";
+        rankDesc = "做得好！你平常絕對是個熱愛台灣美食的人。你懂得每一道料理背後的黃金比例，帶朋友逛夜市時，你就是最讓人安心的「人肉美食地圖」！";
+        medal = "🥈";
+      } else {
+        rankTitle = "🍙 街頭小吃好學生";
+        rankDesc = "你非常喜歡台灣美食，但可能還有些典故需要多去夜市實地溫習喔！這正是帶上親朋好友一起去大吃一頓的好理由，趕快出發享受熱騰騰的古早味吧！";
+        medal = "🥉";
+      }
+
+      document.getElementById('result-rank-title').innerText = rankTitle;
+      document.getElementById('result-rank-desc').innerText = rankDesc;
+      document.getElementById('result-medal').innerText = medal;
+    }
+
+    function restartGame() {
+      playSound('click');
+      startGame();
+    }
+  </script>
+</body>
+</html>
